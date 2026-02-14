@@ -6,6 +6,158 @@
 <title>Para Jocelyn Meritzel Quino Reyes💖</title>
 
 <style>
+    /* ============================= */
+/* 🔥 RESPONSIVE REAL PARA CELULAR */
+/* ============================= */
+
+@media (max-width: 768px){
+
+.screen{
+    padding:20px;
+}
+
+h1{
+    font-size:22px;
+}
+
+h2{
+    font-size:18px;
+}
+
+h3{
+    font-size:16px;
+}
+
+p{
+    font-size:14px;
+    line-height:1.5;
+    padding:0 10px;
+}
+
+input{
+    width:80%;
+    font-size:16px;
+}
+
+button{
+    width:70%;
+    font-size:16px;
+    padding:10px;
+}
+
+/* Carrusel más pequeño en celular */
+.carousel{
+    width:95%;
+}
+
+.carousel-track img{
+    min-width: 100%;
+    height:400px; /* antes era 400px */
+    max-height:80vh; /* evita que se salga en celular */
+}
+
+.nav{
+    font-size:22px;
+    padding:6px;
+}
+
+/* Árbol más pequeño */
+.tree{
+    width:180px;
+    height:150px;
+}
+
+/* Ajuste reloj */
+.timer{
+    font-size:14px;
+    margin-top:15px;
+}
+
+/* Botón fullscreen más controlado */
+.fullscreen{
+    font-size:22px !important;
+    padding:20px;
+}
+}
+@media (max-width:768px){
+    .nav{
+        width:32px;
+        height:32px;
+        font-size:14px;
+    }
+}
+
+    /* ======== AJUSTES GENERALES ======== */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+body{
+    overflow-x:hidden;
+    overflow-y:auto; /* 🔥 permite bajar */
+}
+
+/* Contenedor principal */
+.section {
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Ajuste del reloj */
+.timer {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 20px;
+    z-index: 5;
+    position: relative;
+    text-align: center;
+}
+
+/* ======== RESPONSIVE PARA CELULARES ======== */
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: 24px;
+        text-align: center;
+    }
+
+    h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    p {
+        font-size: 16px;
+        padding: 0 10px;
+        text-align: center;
+    }
+
+    .buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    button {
+        width: 80%;
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    .carousel img {
+        width: 90%;
+        height: auto;
+    }
+
+    .timer {
+        font-size: 16px;
+    }
+
+}
+
 html, body {
     height:100%;
     margin:0;
@@ -28,24 +180,25 @@ body{
 
 /* ===== PANTALLAS ===== */
 .screen{
-    position:fixed;
+    position: absolute; /* 🔥 CAMBIO IMPORTANTE */
     top:0;
     left:0;
     width:100%;
-    height:100vh;
+    min-height:100vh; /* 🔥 ya no height fijo */
     display:none;
-    justify-content:center;
+    justify-content:flex-start; /* empieza arriba */
     align-items:center;
     flex-direction:column;
     text-align:center;
     color:white;
-    padding:30px;
+    padding:30px 20px 60px 20px; /* espacio abajo */
     box-sizing:border-box;
     background:transparent;
     z-index:1;
     opacity:0;
     transition:opacity 1s ease;
 }
+
 
 .screen.active{
     display:flex;
@@ -164,15 +317,25 @@ button:hover{
     position:absolute;
     top:50%;
     transform:translateY(-50%);
-    background:rgba(0,0,0,0.5);
-    color:white;
+    font-size:18px; /* más pequeño */
+    width:40px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:rgba(0,0,0,0.35);
     border:none;
-    font-size:30px;
-    padding:10px;
+    color:white;
     cursor:pointer;
     border-radius:50%;
-    z-index:2;
+    transition:0.3s ease;
 }
+
+.nav:hover{
+    background:rgba(255,0,100,0.7);
+    transform:translateY(-50%) scale(1.1);
+}
+
 
 .prev{ left:10px; }
 .next{ right:10px; }
