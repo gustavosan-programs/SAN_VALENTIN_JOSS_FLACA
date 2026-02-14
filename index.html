@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Jocelyn Meritzel Quino Reyes💖</title>
+
+<style>
+html, body {
+    height:100%;
+    margin:0;
+}
+
+/* ===== FONDO ANIMADO ===== */
+body{
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg,#ff4d6d,#c9184a,#ff758f,#b5179e);
+    background-size:400% 400%;
+    animation:gradientBG 12s ease infinite;
+    overflow-x:hidden;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ===== PANTALLAS ===== */
+.screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100vh;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    padding:30px;
+    box-sizing:border-box;
+    background:transparent;
+    z-index:1;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+.screen.active{
+    display:flex;
+    opacity:1;
+}
+
+.screen:not(.active){
+    pointer-events:none;
+}
+
+/* INPUT */
+input{
+    padding:12px;
+    font-size:18px;
+    border-radius:15px;
+    border:none;
+    text-align:center;
+    margin:10px 0;
+}
+
+/* BOTONES */
+button{
+    padding:12px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.yes{
+    background:white;
+    color:#c9184a;
+    font-weight:bold;
+}
+
+.no{
+    background:black;
+    color:white;
+    position:relative;
+}
+.yes, .no{
+    transition:all 0.4s ease;
+}
+
+.grow{
+    transform:scale(1.3);
+}
+
+.shrink{
+    transform:scale(0.7);
+}
+
+.fullscreen{
+    position:fixed !important;
+    top:0;
+    left:0;
+    width:100vw;
+    height:100vh;
+    border-radius:0;
+    font-size:40px;
+    z-index:999;
+}
+.fadeOut{
+    opacity:0 !important;
+    transform:scale(0) !important;
+    transition:all 0.5s ease;
+}
+
+/* FOTOS */
+.photos{
+    display:flex;
+    gap:20px;
+    margin:20px 0;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.photos img{
+    width:180px;
+    height:180px;
+    transition:0.4s;
+}
+
+.photos img:hover{
+    transform:scale(1.15);
+}
+/* ===== CARRUSEL ===== */
+.carousel{
+    position:relative;
+    width:80%;
+    max-width:700px;
+    overflow:hidden;
+    margin:20px auto;
+}
+
+.carousel-track{
+    display:flex;
+    transition:transform 0.6s ease;
+}
+
+.carousel-track img{
+    min-width:100%;
+    height:400px;
+    object-fit:cover;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.nav{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,0.5);
+    color:white;
+    border:none;
+    font-size:30px;
+    padding:10px;
+    cursor:pointer;
+    border-radius:50%;
+    z-index:2;
+}
+
+.prev{ left:10px; }
+.next{ right:10px; }
+
+/* ===== MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    z-index:100;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.9);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-img{
+    max-width:90%;
+    max-height:90%;
+    border-radius:20px;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:40px;
+    color:white;
+    font-size:40px;
+    cursor:pointer;
+}
+
+/* ARBOL */
+.tree{
+    position:relative;
+    width:250px;
+    height:200px;
+    margin:20px auto 0 auto;
+}
+
+.heart{
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:red;
+    transform:rotate(45deg);
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:12px;
+    height:12px;
+    background:red;
+    border-radius:50%;
+}
+
+.heart::before{ top:-6px; left:0; }
+.heart::after{ left:-6px; top:0; }
+
+.trunk{
+    width:20px;
+    height:70px;
+    background:#7b2d26;
+    margin:0 auto;
+    border-radius:5px;
+}
+
+/* RELOJ */
+.timer{
+    margin-top:20px;
+    font-weight:bold;
+    font-size:20px;
+    z-index:5;
+    position:relative;
+    text-align:center;
+}
+
+/* CORAZONES FLOTANDO */
+.floating{
+    position:fixed;
+    bottom:-20px;
+    animation:floatUp linear forwards;
+    font-size:20px;
+}
+
+@keyframes floatUp{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+
+/* FUEGOS ARTIFICIALES */
+.firework{
+    position:fixed;
+    font-size:25px;
+    animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+    0%{transform:scale(0);}
+    50%{transform:scale(1.5);}
+    100%{transform:scale(0); opacity:0;}
+}
+
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="Miranda! - Tu Misterioso Alguien __letra español__.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🔐 CONTRASEÑA -->
+<div class="screen active" id="lock">
+    <h2>🔐 Solo para Jocelyn Meritzel Quino Reyes 💖</h2>
+    <label for="pass">Ingresa nuestra fecha especial debes de sabertela bien flaca</label>
+    <input type="password" id="pass" placeholder="Escribe la fecha aquí..." required>
+    <button onclick="checkPass()">Entrar 💘</button>
+</div>
+
+<!-- 💘 SAN VALENTIN -->
+<div class="screen" id="valentine">
+    <h1>¿Quieres ser mi San Valentín? 💘</h1>
+    <div>
+        <button class="yes" onclick="goFinal()">Sí 💖</button>
+        <button class="no" id="noBtn">No 😅</button>
+    </div>
+</div>
+
+<!-- ❤️ FINAL -->
+<div class="screen" id="final">
+    <h2>Para ti hermosa te amo flaca especialmente para ti y solo hecho para ti💖</h2>
+    <h3>Jocelyn Meritzel Quino Reyes</h3>
+
+    <div class="carousel">
+        <button class="nav prev">&#10094;</button>
+    
+        <div class="carousel-track" id="carouselTrack">
+            <img src="FOTO1.jpg" alt="Recuerdo">
+            <img src="FOTO2.jpg" alt="Recuerdo">
+            <img src="FOTO3.jpg" alt="Recuerdo">
+            <img src="FOTO4.jpg" alt="Recuerdo">
+            <img src="FOTO5.jpg" alt="Recuerdo">
+            <img src="FOTO6.jpg" alt="Recuerdo">
+            <img src="FOTO7.jpg" alt="Recuerdo">
+            <img src="FOTO9.jpg" alt="Recuerdo">
+            <img src="FOTO10.jpg" alt="Recuerdo">
+            <img src="FOTO11.jpg" alt="Recuerdor">
+        </div>
+    
+        <button class="nav next">&#10095;</button>
+    </div>
+    
+    <!-- MODAL PARA FOTO GRANDE -->
+    <div class="modal" id="modal">
+        <span class="close">&times;</span>
+        <img class="modal-img" id="modalImg">
+    </div>
+    
+    
+
+    <p>Desde el 10 de febrero de 2019, mi vida ya no volvió a ser la misma.
+        Y no porque todo fuera perfecto…
+        sino porque desde entonces nunca volví a estar solo.
+        
+        Hemos pasado momentos difíciles,
+        hemos tenido diferencias,
+        días en los que parecía más fácil rendirse…
+        pero Dios siempre nos volvió a poner uno frente al otro.
+        Como recordándonos que lo nuestro no es casualidad.
+        
+        Y si hoy seguimos aquí,
+        no es por suerte.
+        Es por ti.
+        
+        Porque cuando yo me enojo,
+        cuando me cierro,
+        cuando me pierdo en mi orgullo…
+        tú eres la que ama primero.
+        La que sostiene.
+        La que no suelta.
+        
+        Gracias por tener un corazón más grande que cualquier problema.
+        Gracias por elegirnos incluso cuando duele.
+        Gracias por ser quien mantiene viva nuestra historia.
+        
+        A veces no soy fácil,
+        pero tú nunca te has ido.
+        Y eso… eso vale más que mil promesas.
+        
+        Le agradezco a Dios por tu vida,
+        porque no me dio solo una novia,
+        me dio a una mujer fuerte, paciente y valiente
+        que lucha por nosotros incluso cuando yo no sé cómo hacerlo.
+        
+        Te amo, Jocelyn.
+        Te amo en mis días buenos
+        y en mis días rotos.
+        Te amo porque contigo aprendí que el amor verdadero
+        no es el que no falla…
+        es el que permanece.
+        
+        Y mientras Dios nos siga dando la oportunidad,
+        yo quiero seguir eligiéndote.
+        Siempre. 💖✨❤️</p>
+
+    <div class="tree" id="tree"></div>
+    <div class="trunk"></div>
+
+    <div class="timer" id="timer"></div>
+</div>
+
+<script>
+
+/* TRANSICION */
+function showScreen(current,next){
+    const currentEl=document.getElementById(current);
+    const nextEl=document.getElementById(next);
+
+    currentEl.style.opacity=0;
+
+    setTimeout(()=>{
+        currentEl.classList.remove("active");
+        nextEl.classList.add("active");
+    },800);
+}
+
+/* CONTRASEÑA */
+function checkPass(){
+    if(document.getElementById("pass").value==="10042019"){
+        showScreen("lock","valentine");
+    }else{
+        alert("Fecha incorrecta 😅");
+    }
+}
+
+/* BOTON NO */
+/* BOTONES DRAMÁTICOS */
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.querySelector(".yes");
+
+let scaleCount = 0;
+
+noBtn.addEventListener("click", () => {
+    scaleCount++;
+
+    // El NO se hace más pequeño
+    noBtn.classList.add("shrink");
+    noBtn.style.transform = `scale(${1 - scaleCount * 0.15})`;
+
+    // El SÍ se hace más grande
+    yesBtn.style.transform = `scale(${1 + scaleCount * 0.2})`;
+
+    // Después de varios intentos... el SÍ domina todo
+    if(scaleCount >= 6){
+    yesBtn.classList.add("fullscreen");
+    yesBtn.innerHTML = "💖 YA SABÍA QUE DIRÍAS QUE SÍ 💖";
+    setTimeout(goFinal,2500);
+        // Después de 8 intentos el NO desaparece
+        if(scaleCount >= 5){
+    noBtn.classList.add("fadeOut");
+    setTimeout(()=>{
+        noBtn.style.display="none";
+    },500);
+        }}
+
+
+});
+
+
+/* FINAL */
+function goFinal(){
+    showScreen("valentine","final");
+    document.getElementById("music").play();
+    createTree();
+    startEffects();
+}
+
+/* CREAR ARBOL */
+function createTree(){
+    const tree=document.getElementById("tree");
+    tree.innerHTML="";
+
+    for(let t=0;t<Math.PI*2;t+=0.1){
+        let x=16*Math.pow(Math.sin(t),3);
+        let y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+        let heart=document.createElement("div");
+        heart.className="heart";
+        heart.style.left=120+x*6+"px";
+        heart.style.top=90-y*6+"px";
+        tree.appendChild(heart);
+    }
+}
+
+/* RELOJ */
+const startDate=new Date("2019-04-10T00:00:00");
+
+function updateTimer(){
+    const now=new Date();
+    const diff=now-startDate;
+    const days=Math.floor(diff/(1000*60*60*24));
+    const hours=Math.floor((diff/(1000*60*60))%24);
+    const minutes=Math.floor((diff/(1000*60))%60);
+    const seconds=Math.floor((diff/1000)%60);
+
+    document.getElementById("timer").innerHTML=
+    `❤️ Juntos desde el 10/04/2019 ❤️<br>
+    ${days} días | ${hours}h | ${minutes}m | ${seconds}s`;
+}
+
+setInterval(updateTimer,1000);
+updateTimer();
+
+/* EFECTOS */
+function startEffects(){
+    setInterval(()=>{
+        const heart=document.createElement("div");
+        heart.className="floating";
+        heart.innerHTML="💖";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.animationDuration=(Math.random()*3+4)+"s";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),7000);
+    },300);
+
+    setInterval(()=>{
+        const fire=document.createElement("div");
+        fire.className="firework";
+        fire.innerHTML="🎆";
+        fire.style.left=Math.random()*100+"vw";
+        fire.style.top=Math.random()*80+"vh";
+        document.body.appendChild(fire);
+        setTimeout(()=>fire.remove(),1000);
+    },1500);
+}
+/* ===== CARRUSEL ===== */
+const track = document.getElementById("carouselTrack");
+const images = track.querySelectorAll("img");
+const nextBtn = document.querySelector(".next");
+const prevBtn = document.querySelector(".prev");
+
+let index = 0;
+
+function updateCarousel(){
+    track.style.transform = `translateX(-${index * 100}%)`;
+}
+
+nextBtn.addEventListener("click", ()=>{
+    index = (index + 1) % images.length;
+    updateCarousel();
+});
+
+prevBtn.addEventListener("click", ()=>{
+    index = (index - 1 + images.length) % images.length;
+    updateCarousel();
+});
+
+/* AUTO SLIDE */
+setInterval(()=>{
+    index = (index + 1) % images.length;
+    updateCarousel();
+},4000);
+
+/* ===== MODAL ===== */
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+const closeBtn = document.querySelector(".close");
+
+images.forEach(img=>{
+    img.addEventListener("click", ()=>{
+        modal.style.display="flex";
+        modalImg.src = img.src;
+    });
+});
+
+closeBtn.onclick = ()=> modal.style.display="none";
+modal.onclick = (e)=>{
+    if(e.target===modal){
+        modal.style.display="none";
+    }
+};
+
+</script>
+
+</body>
+</html>
